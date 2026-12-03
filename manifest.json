@@ -1,0 +1,12 @@
+
+{
+  "name": "DocuTrust",
+  "short_name": "DocuTrust",
+  "description": "DocuTrust is a document verification application that helps users verify documents in seconds.",
+  "start_url": "/Verification-Page/index.html",
+  "scope": "/Verification-Page/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#102b55"
+}
