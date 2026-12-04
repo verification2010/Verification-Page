@@ -1,4 +1,4 @@
-DocuTrust Verification website for All people
+DocuTrust
 Static document-verification site (GitHub Pages) backed by Supabase.
 Files
 index.html – the website (Home, Verification, About)
