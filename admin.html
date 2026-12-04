@@ -6,6 +6,20 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Admin – DocuTrust</title>
 <link rel="stylesheet" href="admin.css">
+  <script>
+  const isApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  
+  if (!isApp) {
+    document.body.innerHTML = `
+      <div style="text-align:center; padding:50px; font-family:sans-serif;">
+        <h2 style="color:red;">🔒 Access Denied</h2>
+        <p>Yeh page sirf DocuTrust App mein available hai.</p>
+        <p>App install karein aur wahan se open karein.</p>
+        <a href="./index.html">Go to Home</a>
+      </div>`;
+    throw new Error('Admin page only available in installed app');
+  }
+  </script>
 </head>
 <body>
 <div id="login"></div>
