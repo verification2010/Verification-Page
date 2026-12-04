@@ -1,4 +1,4 @@
-const CACHE_NAME = 'docutrust-v2'; // ورژن v1 سے v2 کر دیا ہے
+const CACHE_NAME = 'docutrust-v3'; // ورژن v1 سے v2 کر دیا ہے
 const ASSETS = [
   './',
   './index.html',
