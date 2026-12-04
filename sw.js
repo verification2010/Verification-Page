@@ -1,14 +1,17 @@
-// DocuTrust Service Worker
-const CACHE_NAME = 'docutrust-v1';
+const CACHE_NAME = 'docutrust-v2'; // ورژن v1 سے v2 کر دیا ہے
 const ASSETS = [
   './',
   './index.html',
+  './admin.html',      // ایڈمن پیج
+  './add.html',        // اگر ایڈمن میں شامل ہے
+  './admin.css',
+  './admin-common.js',
+  './config.js',
   './manifest.json',
   './launchericon-192x192.png',
   './launchericon-512x512.png'
 ];
 
-// Install: files ko cache karo
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
@@ -16,7 +19,6 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
-// Activate: purane caches delete karo
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -28,7 +30,6 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Fetch: pehle cache, phir network
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
@@ -42,7 +43,6 @@ self.addEventListener('fetch', (event) => {
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
             return response;
           })
-          .catch(() => caches.match('./index.html'))
       );
     })
   );
