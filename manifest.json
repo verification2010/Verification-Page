@@ -28,21 +28,21 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "./mobile.jpg",
+      "sizes": "1078x2215",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "DocuTrust Mobile View"
+    },
+    {
+      "src": "./desktop.jpg",
+      "sizes": "1080x736",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "DocuTrust Desktop View"
+    }
   ]
 }
-"screenshots": [
-  {
-    "src": "./mobile.jpg",
-    "sizes": "1078x2215",
-    "type": "image/jpeg",
-    "form_factor": "narrow",
-    "label": "DocuTrust Mobile View"
-  },
-  {
-    "src": "./desktop.jpg",
-    "sizes": "1080x736",
-    "type": "image/jpeg",
-    "form_factor": "wide",
-    "label": "DocuTrust Desktop View"
-  }
-]
