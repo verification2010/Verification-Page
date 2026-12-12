@@ -57,12 +57,28 @@ main{max-width:960px;margin:auto;padding:28px 18px 60px}
 h2{margin-top:0}
 label{display:block;font-weight:600;margin:14px 0 6px}
 input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
-.res{margin-top:18px;padding:16px;border-radius:12px;display:none;word-break:break-word}
+.res{margin-top:18px;padding:16px;border-radius:12px;display:none;word-break:break-word;text-align:left}
 .res.ok{display:block;background:var(--okbg);color:var(--ok)}
 .res.bad{display:block;background:var(--badbg);color:var(--bad)}
-.cert{display:flex;flex-direction:column;gap:10px;align-items:flex-start;margin-top:12px;background:var(--card);color:var(--text);border:2px solid var(--ok);border-radius:12px;padding:12px;max-width:340px}
+
+/* Document card: always centered inside the result box (desktop + mobile) */
+.cert{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:center;      /* center image and text inside the card */
+  text-align:center;
+  width:100%;
+  max-width:480px;         /* desktop width; mobile uses full width */
+  margin:12px auto 0;      /* left/right auto = center the card */
+  background:var(--card);
+  color:var(--text);
+  border:2px solid var(--ok);
+  border-radius:12px;
+  padding:12px;
+}
 .res.bad .cert{border-color:var(--bad)}
-.cert img{width:100%;max-width:300px;height:auto;border-radius:6px;border:1px solid var(--line)}
+.cert img{width:100%;max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--line)}
 .cert .cn{font-weight:800;font-size:17px}
 .cert .row{font-size:13px;color:var(--muted)}
 .cert .row b{color:var(--text)}
@@ -172,32 +188,6 @@ bad("Could not reach the verification service. Please try again.");
 // Shareable / QR link: index.html?id=DT-2026-1001
 var q=new URLSearchParams(location.search).get("id");
 if(q){inp.value=q.slice(0,40);show("verify");btn.click()}
-  function getIdFromUrl() {
-  // Adjust the number of segments to match your base path
-  const base = '/your-repo-name/'; // use '/' for user sites or custom domains
-  const path = window.location.pathname.replace(base, '');
-  return path.split('/')[0] || null; // "789"
-}
-
-function render() {
-  const id = getIdFromUrl();
-  if (id) {
-    showItem(id); // your function: fetch/lookup and display content for this ID
-  } else {
-    showHome();
-  }
-}
-
-window.addEventListener('DOMContentLoaded', render);
-window.addEventListener('popstate', render);
-
-// For in-app navigation without reloads:
-function navigateTo(id) {
-  history.pushState(null, '', `/your-repo-name/${id}`);
-  render();
-}
 </script>
-</body>
-</html>
 </body>
 </html>
