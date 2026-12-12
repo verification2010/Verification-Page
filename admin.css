@@ -38,16 +38,38 @@ th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:560px){.row2{grid-template-columns:1fr}}
 
+/* Document / image preview: always centered */
 .prev {
+  display: block;            /* needed so auto margins can center it */
   max-width: 100%;
   height: auto;
-  margin: 0 auto;
+  margin: 8px auto 0;        /* top 8px, left/right auto, bottom 0 */
   border-radius: 8px;
   border: 1px solid var(--line);
-  margin-top: 8px;
 }
+
+/* If the preview is an image, keep its natural size (centered) */
+img.prev {
+  width: auto;
+}
+
+/* If the preview is a PDF/document in iframe, embed or object */
+iframe.prev,
+embed.prev,
+object.prev {
+  width: 100%;
+  max-width: 700px;
+  height: 600px;
+}
+
+/* Optional: wrap .prev in <div class="prev-wrap"> if it sits inside flex/grid */
+.prev-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
 .muted {
   color: var(--muted);
   font-size: 13px;
 }
-
