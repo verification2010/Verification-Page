@@ -73,3 +73,28 @@ object.prev {
   color: var(--muted);
   font-size: 13px;
 }
+
+/* Verified result box: center the document card (desktop + mobile) */
+.msg.ok {
+  display: block;
+  text-align: left;
+}
+.msg.ok > :has(img, iframe, embed, object),
+.msg.ok > img,
+.msg.ok > iframe,
+.msg.ok > embed,
+.msg.ok > object {
+  display: block;
+  width: 100%;
+  max-width: 480px;          /* desktop pe card ki max width */
+  margin: 12px auto 0;       /* left/right auto = center */
+}
+.msg.ok img,
+.msg.ok iframe,
+.msg.ok embed,
+.msg.ok object {
+  display: block;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
